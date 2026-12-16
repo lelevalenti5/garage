@@ -1,6 +1,7 @@
 package garage.web;
 
 import garage.persistance.entity.Ingresso;
+import garage.service.ExportService;
 import garage.service.IngressoService;
 import garage.service.model.ArrivoRequest;
 import garage.service.model.CambioStatoRequest;
@@ -11,6 +12,7 @@ import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 
+import java.nio.charset.StandardCharsets;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.List;
@@ -20,10 +22,12 @@ import java.util.List;
 public class VeicoloResource {
 
     private final IngressoService ingressoService;
+    private final ExportService exportService;
     private final IngressoMapper ingressoMapper;
 
-    public VeicoloResource(IngressoService ingressoService, IngressoMapper ingressoMapper) {
+    public VeicoloResource(IngressoService ingressoService, ExportService exportService, IngressoMapper ingressoMapper) {
         this.ingressoService = ingressoService;
+        this.exportService = exportService;
         this.ingressoMapper = ingressoMapper;
     }
 
@@ -59,6 +63,20 @@ public class VeicoloResource {
 
         List<Ingresso> ingressi = ingressoService.findPresentiIlGiorno(giorno);
         return Response.ok(ingressoMapper.toDTO(ingressi)).build();
+    }
+
+    @GET
+    @Path("/export")
+    @Produces("text/csv")
+    public Response esporta() {
+        List<Ingresso> ingressi = ingressoService.findPresenti();
+        String csv = exportService.esportaCsv(ingressi);
+
+        String nomeFile = "veicoli_presenti_" + LocalDate.now() + ".csv";
+        return Response.ok(csv.getBytes(StandardCharsets.UTF_8))
+                .header("Content-Disposition", "attachment; filename=\"" + nomeFile + "\"")
+                .header("Content-Type", "text/csv; charset=UTF-8")
+                .build();
     }
 
     @POST
