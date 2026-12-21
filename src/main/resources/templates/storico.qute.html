@@ -1,0 +1,59 @@
+{#include base pagina='storico'}
+{#title}Storico veicolo - Officina{/title}
+
+<div class="page-header">
+    <div>
+        <h1>Storico veicolo</h1>
+        <p class="subtitle">Tutti gli ingressi in officina di una targa</p>
+    </div>
+</div>
+
+<form action="/storico" method="get" class="card search">
+    <input type="text" name="targa" value="{targa ?: ''}" placeholder="Cerca targa, es. AB123CD" required>
+    <button type="submit" class="btn btn-primary">Cerca</button>
+</form>
+
+{#if targa}
+<div class="card">
+    {#if ingressi.isEmpty}
+    <p class="empty">Nessun ingresso trovato per la targa {targa}.</p>
+    {#else}
+    {#let veicolo=ingressi.get(0).veicolo}
+    <div class="veicolo-info">
+        <span class="targa targa-grande">{veicolo.targa}</span>
+        <div>
+            <strong>{veicolo.marca} {veicolo.modello}</strong>
+            <div class="muted">{veicolo.proprietario.nome} {veicolo.proprietario.cognome}
+                {#if veicolo.proprietario.telefono} · {veicolo.proprietario.telefono}{/if}
+                {#if veicolo.proprietario.email} · {veicolo.proprietario.email}{/if}</div>
+        </div>
+    </div>
+    {/let}
+    <table>
+        <thead>
+        <tr>
+            <th>Stato</th>
+            <th>Arrivo</th>
+            <th>Accettazione</th>
+            <th>Inizio lavorazione</th>
+            <th>Fine lavorazione</th>
+            <th>Ritiro</th>
+        </tr>
+        </thead>
+        <tbody>
+        {#for ingresso in ingressi}
+        <tr>
+            <td><span class="badge badge-{ingresso.stato}">{ingresso.stato.etichetta}</span></td>
+            <td>{#if ingresso.dataArrivo}{ingresso.dataArrivo.formattata}{#else}<span class="muted">—</span>{/if}</td>
+            <td>{#if ingresso.dataAccettazione}{ingresso.dataAccettazione.formattata}{#else}<span class="muted">—</span>{/if}</td>
+            <td>{#if ingresso.dataInizioLavorazione}{ingresso.dataInizioLavorazione.formattata}{#else}<span class="muted">—</span>{/if}</td>
+            <td>{#if ingresso.dataFineLavorazione}{ingresso.dataFineLavorazione.formattata}{#else}<span class="muted">—</span>{/if}</td>
+            <td>{#if ingresso.dataRitiro}{ingresso.dataRitiro.formattata}{#else}<span class="muted">—</span>{/if}</td>
+        </tr>
+        {/for}
+        </tbody>
+    </table>
+    {/if}
+</div>
+{/if}
+{/include}

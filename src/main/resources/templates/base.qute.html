@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{#insert title}Officina{/}</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header class="header">
+    <div class="header-content">
+        <a href="/" class="brand">Officina</a>
+        <nav class="nav">
+            <a href="/" class="{#if pagina == 'presenti'}attivo{/if}">Presenti</a>
+            <a href="/nuovo" class="{#if pagina == 'nuovo'}attivo{/if}">Nuovo arrivo</a>
+            <a href="/storico" class="{#if pagina == 'storico'}attivo{/if}">Storico</a>
+            <a href="/giorno" class="{#if pagina == 'giorno'}attivo{/if}">Per giorno</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    {#insert}{/}
+</main>
+</body>
+</html>

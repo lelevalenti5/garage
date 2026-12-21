@@ -1,0 +1,62 @@
+{#include base pagina='presenti'}
+{#title}Veicoli presenti - Officina{/title}
+
+<div class="page-header">
+    <div>
+        <h1>Veicoli presenti</h1>
+        <p class="subtitle">{ingressi.size} {#if ingressi.size == 1}veicolo{#else}veicoli{/if} in officina in questo momento</p>
+    </div>
+    <div class="actions">
+        <a href="/veicoli/export" class="btn btn-secondary">Esporta Excel</a>
+        <a href="/nuovo" class="btn btn-primary">Nuovo arrivo</a>
+    </div>
+</div>
+
+{#if ok}
+<div class="alert alert-ok">{ok}</div>
+{/if}
+{#if errore}
+<div class="alert alert-errore">{errore}</div>
+{/if}
+
+<div class="card">
+    {#if ingressi.isEmpty}
+    <p class="empty">Nessun veicolo in officina.</p>
+    {#else}
+    <table>
+        <thead>
+        <tr>
+            <th>Targa</th>
+            <th>Veicolo</th>
+            <th>Proprietario</th>
+            <th>Arrivato il</th>
+            <th>Stato</th>
+            <th></th>
+        </tr>
+        </thead>
+        <tbody>
+        {#for ingresso in ingressi}
+        <tr>
+            <td><a href="/storico?targa={ingresso.veicolo.targa}" class="targa">{ingresso.veicolo.targa}</a></td>
+            <td>{ingresso.veicolo.marca} {ingresso.veicolo.modello}</td>
+            <td>
+                {ingresso.veicolo.proprietario.nome} {ingresso.veicolo.proprietario.cognome}
+                {#if ingresso.veicolo.proprietario.telefono}
+                <div class="muted">{ingresso.veicolo.proprietario.telefono}</div>
+                {/if}
+            </td>
+            <td>{ingresso.dataArrivo.formattata}</td>
+            <td><span class="badge badge-{ingresso.stato}">{ingresso.stato.etichetta}</span></td>
+            <td class="cella-azione">
+                <form action="/{ingresso.veicolo.targa}/stato" method="post">
+                    <input type="hidden" name="stato" value="{ingresso.stato.successivo}">
+                    <button type="submit" class="btn btn-small">{ingresso.stato.azione}</button>
+                </form>
+            </td>
+        </tr>
+        {/for}
+        </tbody>
+    </table>
+    {/if}
+</div>
+{/include}

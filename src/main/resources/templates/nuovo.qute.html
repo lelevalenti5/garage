@@ -1,0 +1,61 @@
+{#include base pagina='nuovo'}
+{#title}Nuovo arrivo - Officina{/title}
+
+<div class="page-header">
+    <div>
+        <h1>Nuovo arrivo</h1>
+        <p class="subtitle">Registra un veicolo appena entrato in officina</p>
+    </div>
+</div>
+
+{#if errore}
+<div class="alert alert-errore">{errore}</div>
+{/if}
+
+<form action="/nuovo" method="post" class="card form">
+    <h2>Veicolo</h2>
+    <div class="form-row">
+        <div class="form-group">
+            <label for="targa">Targa *</label>
+            <input type="text" id="targa" name="targa" value="{form.targa ?: ''}" placeholder="AB123CD" required>
+        </div>
+        <div class="form-group">
+            <label for="marca">Marca</label>
+            <input type="text" id="marca" name="marca" value="{form.marca ?: ''}" placeholder="Fiat">
+        </div>
+        <div class="form-group">
+            <label for="modello">Modello</label>
+            <input type="text" id="modello" name="modello" value="{form.modello ?: ''}" placeholder="Panda">
+        </div>
+    </div>
+
+    <h2>Proprietario</h2>
+    <div class="form-row">
+        <div class="form-group">
+            <label for="nomeProprietario">Nome</label>
+            <input type="text" id="nomeProprietario" name="nomeProprietario" value="{form.nomeProprietario ?: ''}">
+        </div>
+        <div class="form-group">
+            <label for="cognomeProprietario">Cognome</label>
+            <input type="text" id="cognomeProprietario" name="cognomeProprietario" value="{form.cognomeProprietario ?: ''}">
+        </div>
+    </div>
+    <div class="form-row">
+        <div class="form-group">
+            <label for="telefonoProprietario">Telefono</label>
+            <input type="tel" id="telefonoProprietario" name="telefonoProprietario" value="{form.telefonoProprietario ?: ''}">
+        </div>
+        <div class="form-group">
+            <label for="emailProprietario">Email</label>
+            <input type="email" id="emailProprietario" name="emailProprietario" value="{form.emailProprietario ?: ''}">
+        </div>
+    </div>
+
+    <p class="muted">Se il veicolo è già stato in officina basta inserire la targa.</p>
+
+    <div class="form-actions">
+        <a href="/" class="btn btn-secondary">Annulla</a>
+        <button type="submit" class="btn btn-primary">Registra arrivo</button>
+    </div>
+</form>
+{/include}
