@@ -139,7 +139,7 @@ public class IngressoService {
         return Result.success();
     }
 
-    private String pulisciTarga(String targa) {
+    public String pulisciTarga(String targa) {
         if (targa == null) {
             return "";
         }

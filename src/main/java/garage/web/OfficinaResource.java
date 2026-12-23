@@ -1,6 +1,7 @@
 package garage.web;
 
 import garage.persistance.entity.Ingresso;
+import garage.persistance.entity.StatoLavorazione;
 import garage.service.IngressoService;
 import garage.service.model.ArrivoRequest;
 import garage.service.model.Result;
@@ -56,7 +57,8 @@ public class OfficinaResource {
         if (!result.isOk()) {
             return redirect("/?errore=" + codifica(result.getErrorMessage()));
         }
-        return redirect("/?ok=" + codifica("Veicolo " + targa + " passato a " + stato));
+        String etichetta = TemplateExtensions.etichetta(StatoLavorazione.valueOf(stato.trim().toUpperCase()));
+        return redirect("/?ok=" + codifica("Veicolo " + targa + " passato a: " + etichetta));
     }
 
     @GET
@@ -90,7 +92,7 @@ public class OfficinaResource {
             return nuovo.data("form", request)
                     .data("errore", result.getErrorMessage());
         }
-        return redirect("/?ok=" + codifica("Arrivo del veicolo " + targa.toUpperCase() + " registrato"));
+        return redirect("/?ok=" + codifica("Arrivo del veicolo " + ingressoService.pulisciTarga(targa) + " registrato"));
     }
 
     @GET
